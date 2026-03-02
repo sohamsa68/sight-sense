@@ -196,21 +196,64 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-panel rounded-3xl p-8 md:p-10 relative overflow-hidden"
+              className="glass-panel rounded-3xl p-8 md:p-10 relative overflow-hidden space-y-8"
             >
               <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
               
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-primary/5 rounded-lg text-primary">
-                  <ImageIcon className="w-5 h-5" />
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-primary/5 rounded-lg text-primary">
+                    <ImageIcon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-semibold font-display">Analysis Result</h3>
                 </div>
-                <h3 className="text-xl font-semibold font-display">Analysis Result</h3>
+                
+                <div className="prose prose-gray dark:prose-invert max-w-none">
+                  <p className="text-lg leading-relaxed text-foreground/90 whitespace-pre-wrap">
+                    {data.result}
+                  </p>
+                </div>
               </div>
-              
-              <div className="prose prose-gray dark:prose-invert max-w-none">
-                <p className="text-lg leading-relaxed text-foreground/90 whitespace-pre-wrap">
-                  {data.result}
-                </p>
+
+              <div className="pt-8 border-t border-border/50">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-primary/5 rounded-lg text-primary">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-semibold font-display">System Details</h3>
+                </div>
+                
+                <div className="grid gap-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 font-medium text-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Creator
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed pl-3.5">
+                      This application was conceptualized and developed by the Replit Agent, an autonomous software engineer designed to build high-quality web applications.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 font-medium text-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Development Timeline
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed pl-3.5">
+                      The project was built on March 2, 2026, utilizing modern full-stack technologies to ensure a seamless and performant user experience.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 font-medium text-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Technical Stack
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed pl-3.5">
+                      Powered by a sophisticated stack including React for the interface, Express for the backend, and Google's Gemini AI for advanced image recognition capabilities.
+                    </p>
+                  </div>
+                </div>
               </div>
             </motion.div>
           )}
