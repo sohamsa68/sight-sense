@@ -62,11 +62,23 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden flex flex-col items-center py-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-black text-white relative overflow-hidden flex flex-col items-center py-20 px-4 sm:px-6">
       
-      {/* Abstract Background Decor */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+      {/* 3D World Landmarks Background */}
+      <div className="absolute inset-0 z-0 opacity-20 grayscale transition-opacity duration-1000 group-hover:opacity-30">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 transform -skew-y-12 scale-150 rotate-12">
+          {/* Landmark Placeholders - Representing famous places */}
+          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '0ms' }} />
+          <div className="h-96 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '200ms' }} />
+          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '400ms' }} />
+          <div className="h-80 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '600ms' }} />
+          <div className="h-96 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '800ms' }} />
+          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '1000ms' }} />
+          <div className="h-80 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '1200ms' }} />
+          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '1400ms' }} />
+        </div>
+      </div>
 
       <main className="w-full max-w-2xl relative z-10 flex flex-col gap-10">
         
@@ -205,7 +217,7 @@ export default function Home() {
                   <div className="p-2 bg-primary/5 rounded-lg text-primary">
                     <ImageIcon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-xl font-semibold font-display">Analysis Result</h3>
+                  <h3 className="text-xl font-semibold font-display">Image Analysis</h3>
                 </div>
                 
                 <div className="prose prose-gray dark:prose-invert max-w-none">
@@ -220,37 +232,37 @@ export default function Home() {
                   <div className="p-2 bg-primary/5 rounded-lg text-primary">
                     <Sparkles className="w-5 h-5" />
                   </div>
-                  <h3 className="text-xl font-semibold font-display">System Details</h3>
+                  <h3 className="text-xl font-semibold font-display">Metadata</h3>
                 </div>
                 
                 <div className="grid gap-6">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 font-medium text-foreground">
                       <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      Creator
+                      Filename
                     </div>
-                    <p className="text-muted-foreground leading-relaxed pl-3.5">
-                      This application was conceptualized and developed by the Replit Agent, an autonomous software engineer designed to build high-quality web applications.
+                    <p className="text-muted-foreground leading-relaxed pl-3.5 italic">
+                      {file?.name || "Unknown"}
                     </p>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 font-medium text-foreground">
                       <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      Development Timeline
+                      File Size
                     </div>
                     <p className="text-muted-foreground leading-relaxed pl-3.5">
-                      The project was built on March 2, 2026, utilizing modern full-stack technologies to ensure a seamless and performant user experience.
+                      {file ? `${(file.size / 1024).toFixed(2)} KB` : "N/A"}
                     </p>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 font-medium text-foreground">
                       <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      Technical Stack
+                      File Type
                     </div>
                     <p className="text-muted-foreground leading-relaxed pl-3.5">
-                      Powered by a sophisticated stack including React for the interface, Express for the backend, and Google's Gemini AI for advanced image recognition capabilities.
+                      {file?.type || "N/A"}
                     </p>
                   </div>
                 </div>
