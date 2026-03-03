@@ -64,15 +64,17 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden flex flex-col items-center py-20 px-4 sm:px-6">
       
-      {/* 3D New York City Background */}
+      {/* Grainy Colorful New York City Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80 z-10" />
+        <div className="absolute inset-0 opacity-50 mix-blend-overlay pointer-events-none z-20" 
+             style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} />
         <img 
-          src="https://images.unsplash.com/photo-1496871455396-14e56815f1f4?q=80&w=2070&auto=format&fit=crop&grayscale=true" 
-          alt="New York City"
-          className="w-full h-full object-cover grayscale opacity-40 scale-110"
+          src="https://images.unsplash.com/photo-1496871455396-14e56815f1f4?q=80&w=2070&auto=format&fit=crop" 
+          alt="New York City Skyline"
+          className="w-full h-full object-cover opacity-60 scale-110"
         />
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px]" />
       </div>
 
       <main className="w-full max-w-2xl relative z-10 flex flex-col gap-10">
@@ -91,7 +93,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground tracking-tight"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Sight Sense.
