@@ -64,20 +64,15 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden flex flex-col items-center py-20 px-4 sm:px-6">
       
-      {/* 3D World Landmarks Background */}
-      <div className="absolute inset-0 z-0 opacity-20 grayscale transition-opacity duration-1000 group-hover:opacity-30">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 transform -skew-y-12 scale-150 rotate-12">
-          {/* Landmark Placeholders - Representing famous places */}
-          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '0ms' }} />
-          <div className="h-96 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '200ms' }} />
-          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '400ms' }} />
-          <div className="h-80 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '600ms' }} />
-          <div className="h-96 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '800ms' }} />
-          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '1000ms' }} />
-          <div className="h-80 bg-zinc-800 rounded-2xl animate-pulse" style={{ animationDelay: '1200ms' }} />
-          <div className="h-64 bg-zinc-900 rounded-2xl animate-pulse" style={{ animationDelay: '1400ms' }} />
-        </div>
+      {/* 3D New York City Background */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80 z-10" />
+        <img 
+          src="https://images.unsplash.com/photo-1496871455396-14e56815f1f4?q=80&w=2070&auto=format&fit=crop&grayscale=true" 
+          alt="New York City"
+          className="w-full h-full object-cover grayscale opacity-40 scale-110"
+        />
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
       </div>
 
       <main className="w-full max-w-2xl relative z-10 flex flex-col gap-10">
