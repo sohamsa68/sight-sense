@@ -40,7 +40,7 @@ export async function registerRoutes(
           {
             role: "user",
             parts: [
-              { text: "Identify what is in this image. Structure your response as follows:\n1. History: Provide a detailed history of the subject.\n2. Details: Provide other details like who built it, dimensions, location, and any other interesting facts." },
+              { text: "Identify what is in this image. Structure your response as follows:\n1. History: Provide a detailed history of the subject.\n2. Architecture & Design: Describe the architectural style, design elements, and structural points.\n3. Details: Provide other details like who built it, dimensions, location, and any other interesting facts." },
               {
                 inlineData: {
                   data: base64Data,
