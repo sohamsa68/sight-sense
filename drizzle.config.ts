@@ -8,7 +8,7 @@ export default defineConfig({
   out: "./migrations",
   schema: "./shared/schema.ts",
   dialect: "postgresql",
-  dbCredentials: {
+  dbCredentials: {a
     url: process.env.DATABASE_URL,
   },
 });
